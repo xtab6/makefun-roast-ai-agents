@@ -14,6 +14,8 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ROAST)
+    # Grader reads /output as uid 65534, so make the entry world-readable.
+    os.chmod("/output/entry.txt", 0o644)
     print(ROAST)
     print(f"({len(ROAST)} chars)")
 
